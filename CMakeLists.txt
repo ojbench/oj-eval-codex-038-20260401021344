@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.10)
+project(code CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+# Optimize for speed
+if (CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+  add_compile_options(-O3 -pipe -march=native -mtune=native -DNDEBUG)
+endif()
+add_executable(code main.cpp)
